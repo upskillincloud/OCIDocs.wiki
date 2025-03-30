@@ -3,6 +3,13 @@ Clone of Database
 Source Database: testDB
 DB Size = 24 Tb
 
+For remote clone: Open_link parameter to 4
+for Local clone: Db_files parameter to 2048
+
+5 TB Dbsystem clone took 59 Min.
+5Tb local clone took 3.5 Hrs
+5Tb remote clone took 3.5 hrs
+
 ![image](https://github.com/user-attachments/assets/ea3e991b-dd3c-43fb-9b07-11b1e564d837)
 
 ![image](https://github.com/user-attachments/assets/c1c56336-0528-40ba-b753-2c727d7af438)
