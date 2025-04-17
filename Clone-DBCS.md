@@ -60,3 +60,40 @@ for Local clone: Db_files parameter to 2048
 Start Time = 15:47 AST
 
 ![image](https://github.com/user-attachments/assets/d2d6305a-1e6f-4b6e-bbc7-783b52955471)
+
+
+
+
+```
+alter pluggable database pdbnew close immediate;
+alter pluggable database pdbnew rename global_name to pdbrename;
+
+
+
+
+
+sudo su - 
+
+su - mysql -c "/opt/oracle/mysql_compact/mysql-shell/bin/mysqlsh root@localhost:3306/metastore"
+\sql
+show tables;
+SET FOREIGN_KEY_CHECKS = 0;
+truncate pdbstatusinfo;
+truncate PDBDetailsSync_pdbStatusInfo;
+\quit
+
+systemctl restart initdcsagent
+
+su - mysql -c "/opt/oracle/mysql_compact/mysql-shell/bin/mysqlsh root@localhost:3306/metastore"
+\sql
+show tables;
+select * from pdbstatusinfo;
+select * from PDBDetailsSync_pdbStatusInfo;
+\quit
+
+
+dbcli list-database
+dbcli list-pdbs -i 1234e5-ere2323-345reer
+dbcli list-pdbs-details --dbid 1234e5-ere2323-345reer
+vi /opt/oracle/dcs/log/dcs-agent-debug.0.0.log
+```
