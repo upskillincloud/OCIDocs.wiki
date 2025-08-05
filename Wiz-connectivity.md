@@ -18,3 +18,8 @@
 
 
 # Create Event from object storage to stream
+
+<img width="955" height="342" alt="image" src="https://github.com/user-attachments/assets/c14500bc-6b48-4990-a586-deb38a7fd2ed" />
+
+**I didnot had stream so i left it blank , if i had stream , i would have used it**
+<img width="945" height="252" alt="image" src="https://github.com/user-attachments/assets/72af41d9-1442-4336-889d-a81bbad45d6f" />
