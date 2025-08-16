@@ -49,8 +49,162 @@ pip3 install oracledb
 ```
 
 ## Create table
+
 ```
 [root@myweb html]# python db_connection.py 
 Table created successfully.
 [root@myweb html]# 
 ```
+
+## step2: create index.html
+
+```
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Database Entry</title>
+    <style>
+        body { background-color: #0074D9; color: white; font-family: Arial, sans-serif; }
+        .container { margin: 100px auto; width: 300px; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 8px; }
+        input, button { width: 100%; margin: 8px 0; padding: 8px; border-radius: 4px; border: none; }
+        button { background: #001f3f; color: white; cursor: pointer; }
+        button:hover { background: #005fa3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Enter Data</h2>
+        <form action="/insert" method="post">
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="number" name="age" placeholder="Age" required>
+            <button type="submit">Submit</button>
+        </form>
+        <form action="/view" method="get">
+            <button type="submit">View Data</button>
+        </form>
+    </div>
+</body>
+</html>
+```
+
+## create app.py file
+
+```
+from flask import Flask, request, redirect, render_template_string
+import oracledb
+
+app = Flask(__name__)
+
+wallet_location = "/var/www/html/Wallet_testdb"
+dsn = "testdb_high"
+db_user = "admin"
+db_pass = "Ocicompute@!2025"
+
+HTML_TABLE = """
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Database Records</title>
+    <style>
+        body { background-color: #0074D9; color: white; font-family: Arial, sans-serif; }
+        table { width: 60%; margin: 40px auto; border-collapse: collapse; background: rgba(0,0,0,0.2);}
+        th, td { padding: 10px; border: 1px solid #fff; }
+        th { background: #001f3f; }
+        a { color: #fff; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center;">Database Records</h2>
+    <table>
+        <tr><th>ID</th><th>Name</th><th>Age</th></tr>
+        {% for row in rows %}
+        <tr>
+            <td>{{row[0]}}</td>
+            <td>{{row[1]}}</td>
+            <td>{{row[2]}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <div style="text-align:center;">
+        <a href="/">Back to Form</a>
+    </div>
+</body>
+</html>
+"""
+
+@app.route('/', methods=['GET'])
+def index():
+    with open('/var/www/html/index.html') as f:
+        return f.read()
+
+@app.route('/insert', methods=['POST'])
+def insert():
+    name = request.form['name']
+    age = request.form['age']
+    connection = oracledb.connect(
+        user=db_user,
+        password=db_pass,
+        dsn=dsn,
+        config_dir=wallet_location,
+        wallet_location=wallet_location,
+        wallet_password=db_pass
+    )
+    cursor = connection.cursor()
+    cursor.execute("INSERT INTO my_table (name, age) VALUES (:1, :2)", [name, age])
+    connection.commit()
+    cursor.close()
+    connection.close()
+    return redirect('/view')
+
+@app.route('/view', methods=['GET'])
+def view():
+    connection = oracledb.connect(
+        user=db_user,
+        password=db_pass,
+        dsn=dsn,
+        config_dir=wallet_location,
+        wallet_location=wallet_location,
+        wallet_password=db_pass
+    )
+    cursor = connection.cursor()
+    cursor.execute("SELECT id, name, age FROM my_table ORDER BY id")
+    rows = cursor.fetchall()
+    cursor.close()
+    connection.close()
+    return render_template_string(HTML_TABLE, rows=rows)
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)
+```
+
+## install flask and oracledb app
+
+```
+# pip install flask oracledb
+```
+
+## Disable firewalld
+
+```
+# systemctl stop firewalld
+# systemctl disable firewalld
+# systemctl status firewalld
+
+```
+
+## run the app
+
+```
+# python3 app.py
+```
+
+## allow port 5000 in ingress of app subnet
+
+## open the page
+
+http://129.159.101.177:5000/
+
+<img width="899" height="388" alt="image" src="https://github.com/user-attachments/assets/a55debc1-1971-415c-bea4-9edc4bce9812" />
+<img width="899" height="388" alt="image" src="https://github.com/user-attachments/assets/e569c068-da37-48eb-881c-af48b06e0d17" />
+
+
