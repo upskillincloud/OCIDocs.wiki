@@ -1,5 +1,5 @@
 Create a sql lite database from attached csv file.
-
+Create a web apllication for cost report for my company oracle cloud infra using the genrated sqlite file.
 **Techstack** -
 asp.et,
 ml.net,
