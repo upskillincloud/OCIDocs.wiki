@@ -1,0 +1,1 @@
+https://docs.oracle.com/en-us/iaas/disaster-recovery/doc/oke-policies.html#:~:text=The%20policy%20for%20Object%20storage%20bucket%20access,request.principal.service_account%20=%20'brie%2Dcreator'%20*%20request.principal.cluster_id%20=%20''
